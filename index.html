@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sq"><head><meta charset="utf-8"><title>Prognoza 1X2</title>
+<html lang="sq"><head><meta charset="utf-8"><title>Better Life</title>
 <meta name="claude:search" content="Faqe futbolli në shqip me tabelë prognozash 1X2, nën/mbi 2.5 gola dhe rezultate për ligat e mëdha dhe ligat e tjera të ditës. Vizitori zgjedh ditën dhe ligën, kërkon skuadrën, rendit sipas sigurisë ose orës dhe sheh rezultatet e tabelat. Football predictions table, tips, fixtures and standings on a green pitch design.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
@@ -21,7 +21,7 @@ header{background:var(--grass);color:#fff}header h1{font-size:clamp(34px,7vw,52p
 .zone span{font-size:15px;overflow-wrap:anywhere}
 .cap{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0}
 </style>
-<header class="band"><h1>Prognoza 1X2</h1><p id="upd">Po ngarkohen ndeshjet…</p><div class="pitch" id="pitch"></div><p class="cap" id="cap"></p></header>
+<header class="band"><h1>Better Life</h1><p id="upd">Po ngarkohen ndeshjet…</p><div class="pitch" id="pitch"></div><p class="cap" id="cap"></p></header>
 <style>
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5;display:flex;padding-block:0!important}
 nav button{flex:1;min-height:52px;border:0;background:none;font-weight:700;border-bottom:4px solid transparent}nav [aria-pressed=true]{border-color:var(--hot)}
@@ -71,7 +71,7 @@ const draw=()=>{
  $('out').innerHTML=h||'<p>Asnjë ndeshje ose skuadër nuk përputhet. Ndrysho ligën ose kërkimin.</p>'}
 fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d
  $('lg').innerHTML='<option value="">Të gjitha ligat</option>'+D.leagues.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')
- $('upd').textContent=`Përditësuar: ${day(D.at).toLowerCase()}, ora ${hr(D.at)}`
+ $('upd').textContent=`Prognoza futbolli. Përditësuar: ${day(D.at).toLowerCase()}, ora ${hr(D.at)}`
  const up=D.matches.filter(m=>new Date(m.t)>new Date()),pool=up.length?up:D.matches,d0=pool.map(m=>m.t).sort()[0].slice(0,10)
  const m=pool.filter(m=>m.t.startsWith(d0)).sort((x,y)=>Math.max(y.p[0],y.p[2])-Math.max(x.p[0],x.p[2]))[0],mx=Math.max(...m.p)
  $('pitch').innerHTML=[m.h,'Barazim',m.a].map((n,i)=>`<div class="zone ${m.p[i]===mx?'top':''}" style="flex:${m.p[i]}"><b>${m.p[i]}%</b><span>${esc(n)}</span></div>`).join('')

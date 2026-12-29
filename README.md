@@ -1,3 +1,3 @@
-# Prognoza 1X2
+# Better Life
 
-Faqe me prognoza futbolli: 1X2, gola dhe rezultate. `index.html` është faqja, `data.json` ka ndeshjet.
+Prognoza futbolli: 1X2, gola dhe rezultate.
