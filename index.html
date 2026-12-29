@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Prognoza 1X2</title>
+<meta name="claude:search" content="Faqe futbolli në shqip me tabelë prognozash 1X2, nën/mbi 2.5 gola dhe rezultate për ligat e mëdha dhe ligat e tjera të ditës. Vizitori zgjedh ditën dhe ligën, kërkon skuadrën, rendit sipas sigurisë ose orës dhe sheh rezultatet e tabelat. Football predictions table, tips, fixtures and standings on a green pitch design.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a12);--ink:light-dark(#10231a,#eef7f0);--dim:light-dark(#526459,#a3b8aa);--line:light-dark(#dbe5de,#23382c);--soft:light-dark(#eef5f0,#13271c);--grass:#0c6b3c;--deep:#08512c;--hot:light-dark(#c9341a,#ff8166)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:28px max(16px,calc((100vw - 1100px)/2))}
+h1,h2{line-height:1.05;margin:0;font-stretch:80%;font-weight:800}h2{font-size:30px}
+button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--grass);color:#fff}header h1{font-size:clamp(34px,7vw,52px)}header p{margin:6px 0 18px}
+.pitch{position:relative;border:3px solid #fff;display:flex;height:150px;overflow:hidden;background:var(--deep)}
+.zone{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1.15;z-index:1;padding:4px;min-width:62px}
+.zone b{font-size:clamp(30px,8vw,56px);font-stretch:80%;line-height:1}.zone:nth-child(2n){background:#0f7d47}.zone.top{background:#fff;color:#08512c}
+.zone span{font-size:15px;overflow-wrap:anywhere}
+.cap{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0}
+</style>
+<header class="band"><h1>Prognoza 1X2</h1><p id="upd">Po ngarkohen ndeshjet…</p><div class="pitch" id="pitch"></div><p class="cap" id="cap"></p></header>
+<style>
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5;display:flex;padding-block:0!important}
+nav button{flex:1;min-height:52px;border:0;background:none;font-weight:700;border-bottom:4px solid transparent}nav [aria-pressed=true]{border-color:var(--hot)}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.ctl select,.ctl input{width:100%;min-height:46px;border:1px solid var(--dim);background:var(--bg);padding:0 10px;border-radius:6px}
+h3{margin:26px 0 4px;font-size:19px}
+.days{display:flex;gap:8px;margin-bottom:16px;padding-bottom:6px}.days button{flex:none;min-height:48px;padding:4px 14px;border:1px solid var(--dim);border-radius:6px;background:none;line-height:1.2}.days [aria-pressed=true]{background:var(--grass);border-color:var(--grass);color:#fff}.days small{display:block;font-size:13px}
+.scroll{overflow-x:auto}.srt{display:flex;gap:18px}.srt button{border:0;background:none;padding:0;min-height:44px;color:var(--dim)}.srt [aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom:3px solid var(--hot)}
+.big{table-layout:fixed}.big th,.big td{text-align:center!important}.big .name{width:46%;text-align:left!important}.big small{display:block;font-weight:400;color:var(--dim);font-size:13px}.big .name button{border:0;background:none;padding:0;text-align:left;font-weight:700;line-height:1.35;min-height:44px;width:100%;cursor:pointer}.big td:last-child{font-weight:400}.tip{font-size:22px;line-height:1.1}.ok{color:light-dark(#0c6b3c,#5fd39a)}.no{color:var(--hot)}.big .det td{text-align:left!important;padding:0}.more{margin:0}
+.note{color:var(--dim);font-size:15px;margin:10px 0 0}
+.more{background:var(--soft);padding:14px;margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.more b{display:block;font-size:20px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}.res>:first-child{text-align:right}.res b{text-align:center;font-size:20px}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--dim)}th:nth-child(2),td:nth-child(2){text-align:left}td:last-child{font-weight:800}
+footer{background:var(--deep);color:#fff}footer p{max-width:70ch}
+</style>
+<nav class="band" id="nav"><button data-v="ndeshjet">Prognozat</button><button data-v="rezultatet">Rezultatet</button><button data-v="tabelat">Tabelat</button></nav>
+<main class="band"><div class="days scroll" id="days"></div><div class="ctl"><select id="lg" aria-label="Liga"></select><input id="q" type="search" placeholder="Kërko skuadrën" aria-label="Kërko skuadrën"></div><div id="out" aria-live="polite"></div></main>
+<footer class="band"><h2>Si dalin prognozat</h2>
+<p>Llogariten nga golat e shënuar dhe të pësuar, avantazhi i shtëpisë dhe, për pesë ligat e mëdha, përqindjet e një burimi sportiv. Lëndimet dhe formacionet nuk llogariten.</p><p>1X do të thotë fiton i pari ose barazim; X2 barazim ose fiton i dyti.</p>
+<p>18+. Këto janë probabilitete, jo garanci: një favorit me 60% nuk fiton në 4 nga 10 raste. Mos luaj me para që s’mund t’i humbasësh.</p></footer>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const DT=['E diel','E hënë','E martë','E mërkurë','E enjte','E premte','E shtunë'],MU=['janar','shkurt','mars','prill','maj','qershor','korrik','gusht','shtator','tetor','nëntor','dhjetor']
+// Orët shfaqen gjithmonë me kohën e Kosovës, siç janë në të dhëna
+const day=t=>{const d=new Date(t.slice(0,10)+'T12:00Z');return DT[d.getUTCDay()]+', '+d.getUTCDate()+' '+MU[d.getUTCMonth()]},hr=t=>t.slice(11,16)
+const pick=m=>{const[a,x,b]=m.p,h=a>=b,t=Math.max(a,b);return t>=45?{k:h?'1':'2',v:t}:{k:h?'1X':'X2',v:t+x}}
+let D,view='ndeshjet'
+const lname=id=>D.leagues.find(l=>l.id===id).name
+const pos=(m,n)=>{if(m.i){const[r,p]=m.i[n===m.h?0:1];return`vendi ${r}, ${p} pikë`}const T=D.leagues.find(l=>l.id===m.l).table,i=T.findIndex(r=>r[0]===n);return`vendi ${i+1}, ${T[i][5]} pikë`}
+const last=n=>{const r=D.results.filter(r=>r.h===n||r.a===n).pop();return r?`<br>E fundit: ${esc(r.h)} ${r.s[0]}:${r.s[1]} ${esc(r.a)}`:''}
+const top=m=>Math.max(m.p[0],m.p[2]),sc=c=>c.join(':'),won=m=>{const r=m.s[0]>m.s[1]?'1':m.s[0]<m.s[1]?'2':'X';return pick(m).k.includes(r)}
+const cols=[['',m=>-top(m)],['',m=>m.t]]
+let sort=0,dy='',open=new Set()
+const row=m=>{const k=pick(m),id=m.t+m.h,det=open.has(id),ov=m.o>=50
+ return`<tr><td class="name"><button data-id="${esc(id)}" aria-expanded="${det}">${esc(m.h)}<br>${esc(m.a)}<small>${dy?'':+m.t.slice(8,10)+'.'+ +m.t.slice(5,7)+' '}${hr(m.t)} · ${esc(lname(m.l))}</small></button></td><td><b class="tip">${k.k}</b><small>${k.v}%</small></td><td>${ov?'Mbi':'Nën'} 2.5<small>${ov?m.o:100-m.o}%</small></td><td>${m.s?`<b class="${won(m)?'ok':'no'}">${sc(m.s)} ${won(m)?'✓':'✗'}</b>`:'–'}</td></tr>`+(det?`<tr class="det"><td colspan="4"><div class="more"><span>1 / X / 2<b>${m.p.map(x=>x+'%').join(' / ')}</b></span><span>Rezultati më i mundshëm<b>${sc(m.c[0])}</b></span><span>${esc(m.h)}: ${pos(m,m.h)}${last(m.h)}</span><span>${esc(m.a)}: ${pos(m,m.a)}${last(m.a)}</span></div></td></tr>`:'')}
+const table=a=>`<div class="srt"><button data-s="0" aria-pressed="${sort===0}">Favoritët</button><button data-s="1" aria-pressed="${sort===1}">Sipas orës</button></div><table class="big"><thead><tr><th class="name">Ndeshja<th>Tipi<th>Gola<th>Rezultati</tr></thead><tbody>${a.map(row).join('')}</tbody></table><p class="note">Prek ndeshjen për më shumë.</p>`
+const group=(a,f)=>{let d='';return a.map(m=>{const n=day(m.t),h=n!==d?`<h3>${n}</h3>`:'';d=n;return h+f(m)}).join('')}
+const draw=()=>{
+ document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view))
+ $('days').hidden=view!=='ndeshjet';$('days').style.display=view==='ndeshjet'?'':'none'
+ document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===dy))
+ const l=$('lg').value,q=$('q').value.trim().toLowerCase(),ok=m=>(!l||m.l===l)&&(m.h+' '+m.a).toLowerCase().includes(q)
+ let h=''
+ if(view==='ndeshjet'){const f=cols[sort][1],a=D.matches.filter(m=>ok(m)&&(q||m.t.startsWith(dy))).sort((x,y)=>{const i=f(x),j=f(y);return i<j?-1:i>j?1:x.t.localeCompare(y.t)}),fin=a.filter(m=>m.s);h=a.length?table(a)+(fin.length?`<p><b>${fin.filter(won).length} nga ${fin.length}</b> prognoza kanë dalë.</p>`:''):''}
+ else if(view==='rezultatet')h=group(D.results.filter(ok).sort((x,y)=>y.t.localeCompare(x.t)),m=>`<div class="res"><span>${esc(m.h)}</span><b>${m.s.join(':')}</b><span>${esc(m.a)}</span></div>`)
+ else h=D.leagues.filter(x=>x.table.length&&(!l||x.id===l)).map(x=>{const r=x.table.map((r,i)=>[i+1,...r]).filter(r=>r[1].toLowerCase().includes(q));return r.length?`<h3>${esc(x.name)}, ${esc(x.land)}</h3><table><thead><tr><th>#<th>Skuadra<th>Nd<th>F<th>B<th>H<th>Pikë</thead><tbody>${r.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}`).join('')).join('')}</tbody></table>`:''}).join('')
+ $('out').innerHTML=h||'<p>Asnjë ndeshje ose skuadër nuk përputhet. Ndrysho ligën ose kërkimin.</p>'}
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d
+ $('lg').innerHTML='<option value="">Të gjitha ligat</option>'+D.leagues.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')
+ $('upd').textContent=`Përditësuar: ${day(D.at).toLowerCase()}, ora ${hr(D.at)}`
+ const up=D.matches.filter(m=>new Date(m.t)>new Date()),pool=up.length?up:D.matches,d0=pool.map(m=>m.t).sort()[0].slice(0,10)
+ const m=pool.filter(m=>m.t.startsWith(d0)).sort((x,y)=>Math.max(y.p[0],y.p[2])-Math.max(x.p[0],x.p[2]))[0],mx=Math.max(...m.p)
+ $('pitch').innerHTML=[m.h,'Barazim',m.a].map((n,i)=>`<div class="zone ${m.p[i]===mx?'top':''}" style="flex:${m.p[i]}"><b>${m.p[i]}%</b><span>${esc(n)}</span></div>`).join('')
+ $('cap').innerHTML=`<b>Favoriti më i fortë i ditës</b><span>${day(m.t)}, ${hr(m.t)}</span><span>Mbi 2.5 gola: ${m.o}%</span>`
+ $('nav').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}}
+ dy=d0;const ds=[...new Set(D.matches.map(m=>m.t.slice(0,10)))].sort()
+ $('days').innerHTML=ds.map(d=>`<button data-d="${d}">${DT[new Date(d+'T12:00Z').getUTCDay()]}<small>${+d.slice(8)}.${+d.slice(5,7)} · ${D.matches.filter(m=>m.t.startsWith(d)).length} ndeshje</small></button>`).join('')+'<button data-d="">Të gjitha</button>'
+ $('days').onclick=e=>{const b=e.target.closest('button');if(b){dy=b.dataset.d;draw()}}
+ $('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('out').querySelector('.scroll')?.scrollLeft;if(b.dataset.s)sort=+b.dataset.s;else{const i=b.dataset.id;open.has(i)?open.delete(i):open.add(i)}draw();const n=$('out').querySelector('.scroll');if(n)n.scrollLeft=x}
+ $('lg').onchange=$('q').oninput=draw;draw()
+}).catch(()=>{$('upd').textContent='Ndeshjet nuk u ngarkuan. Rifresko faqen.'})
+}</script></body></html>
